@@ -1,0 +1,6 @@
+{
+  "name": "YDS Kampı",
+  "description": "ÖSYM YDS/KPDS 80 soruluk deneme sınavı, özelleştirilebilir testler, yanlış soru defteri ve bildirimli kelime kartları uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

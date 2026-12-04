@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated YDS Kampı user settings, target score, streak, and reminder preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated Firebase UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "targetScore": { "type": "integer", "description": "Target YDS score (50..100)" },
+        "reminderEnabled": { "type": "boolean", "description": "Whether daily vocabulary reminders are enabled" },
+        "reminderHour": { "type": "integer", "description": "Daily reminder hour (0..23)" },
+        "reminderMinute": { "type": "integer", "description": "Daily reminder minute (0..59)" },
+        "reminderIntervalDays": { "type": "integer", "description": "Reminder cadence in days (1..7)" },
+        "dailyStreak": { "type": "integer", "description": "Consecutive study days" },
+        "lastStudyDay": { "type": "string", "description": "Last ISO date studied (YYYY-MM-DD)" },
+        "examDateEpochMs": { "type": "integer", "description": "Target YDS exam date epoch milliseconds" },
+        "dailyPlanEnabled": { "type": "boolean", "description": "Whether daily study plan notifications are enabled" },
+        "dailyPlanHour": { "type": "integer", "description": "Daily study plan reminder hour (0..23)" },
+        "dailyPlanMinute": { "type": "integer", "description": "Daily study plan reminder minute (0..59)" },
+        "lastPlacementScore": { "type": "integer", "description": "Most recent 20-question placement test score (0..100)" },
+        "recommendedTargetScore": { "type": "integer", "description": "Realistic target score recommended from placement test (50..100)" },
+        "readArticleIds": { "type": "array", "description": "Reading Workshop article IDs marked as read by the user (synced across devices)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "targetScore",
+        "reminderEnabled",
+        "reminderHour",
+        "reminderMinute",
+        "reminderIntervalDays",
+        "dailyStreak",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Completed YDS mock exam or customizable test attempt summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["MOCK_80", "CUSTOM", "MISTAKE_REVIEW", "PLACEMENT_20"] },
+        "title": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "blankCount": { "type": "integer" },
+        "score": { "type": "number" },
+        "durationSeconds": { "type": "integer" },
+        "categoryCorrect": { "type": "object" },
+        "categoryTotal": { "type": "object" },
+        "pinnedToActive": { "type": "boolean", "description": "Whether an older archived test is recalled and pinned in the active list" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "title",
+        "totalQuestions",
+        "correctCount",
+        "wrongCount",
+        "blankCount",
+        "score",
+        "durationSeconds",
+        "categoryCorrect",
+        "categoryTotal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MistakeRecord": {
+      "title": "MistakeRecord",
+      "description": "Wrongly answered question saved for focused review and retry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "category": { "type": "string" },
+        "passage": { "type": "string" },
+        "stem": { "type": "string" },
+        "examTag": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "selectedIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "wrongCount": { "type": "integer" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "questionId",
+        "category",
+        "stem",
+        "options",
+        "correctIndex",
+        "selectedIndex",
+        "wrongCount",
+        "resolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VocabProgress": {
+      "title": "VocabProgress",
+      "description": "Spaced repetition status for high-frequency YDS vocabulary flashcards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "cardId": { "type": "string" },
+        "word": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "REVIEW", "LEARNED"] },
+        "reviewCount": { "type": "integer" },
+        "intervalDays": { "type": "integer" },
+        "nextReviewEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "cardId",
+        "word",
+        "status",
+        "reviewCount",
+        "intervalDays",
+        "nextReviewEpochMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomQuestion": {
+      "title": "CustomQuestion",
+      "description": "User-imported PDF or AI-generated practice YDS question (personal or shared pool).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "passageGroupId": { "type": "string" },
+        "passage": { "type": "string" },
+        "stem": { "type": "string" },
+        "examTag": { "type": "string" },
+        "realOsym": { "type": "boolean" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "sourceLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "category",
+        "stem",
+        "realOsym",
+        "options",
+        "correctIndex",
+        "sourceLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SolvedQuestion": {
+      "title": "SolvedQuestion",
+      "description": "Tracks correctly answered question IDs per user so they do not repeat.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "category": { "type": "string" },
+        "solvedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "questionId",
+        "category",
+        "solvedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyTaskLog": {
+      "title": "DailyTaskLog",
+      "description": "Per-day study plan completion log for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "ISO date key YYYY-MM-DD" },
+        "completedTaskIds": { "type": "array" },
+        "targetQuestionCount": { "type": "integer" },
+        "targetVocabCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "completedTaskIds",
+        "targetQuestionCount",
+        "targetVocabCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReadingArticle": {
+      "title": "ReadingArticle",
+      "description": "AI-generated leveled academic reading workshop article (B1/B2/C1) with sentence & vocabulary analysis payload.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "level": { "type": "string", "enum": ["B1", "B2", "C1"] },
+        "domain": { "type": "string", "enum": ["HEALTH", "TECH", "PSYCHOLOGY", "ENVIRONMENT", "HISTORY", "ECONOMICS"] },
+        "title": { "type": "string" },
+        "subtitleTr": { "type": "string" },
+        "estimatedMinutes": { "type": "integer" },
+        "ydsStrategyTipTr": { "type": "string" },
+        "payloadJson": { "type": "string", "description": "JSON-encoded sentences, clause chunks, vocabulary items, and comprehension questions" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "level",
+        "domain",
+        "title",
+        "subtitleTr",
+        "estimatedMinutes",
+        "ydsStrategyTipTr",
+        "payloadJson",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user YDS Kampı profile, study preferences, and cross-device reading progress."
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "User's completed mock exams, placement tests, and custom tests."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeRecord" },
+      "description": "User's saved wrong answers for review."
+    },
+    "/users/{userId}/vocabProgress/{cardId}": {
+      "schema": { "$ref": "#/entities/VocabProgress" },
+      "description": "User's spaced repetition progress for YDS vocabulary flashcards."
+    },
+    "/users/{userId}/customQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/CustomQuestion" },
+      "description": "Legacy per-user imported PDF or AI-generated YDS questions (synced to sharedQuestions)."
+    },
+    "/users/{userId}/solvedQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/SolvedQuestion" },
+      "description": "User's solved question records for preventing repeat questions."
+    },
+    "/users/{userId}/dailyTaskLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyTaskLog" },
+      "description": "User's daily study plan completion log keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/readingArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/ReadingArticle" },
+      "description": "Legacy per-user AI-generated leveled academic reading workshop articles."
+    },
+    "/sharedQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/CustomQuestion" },
+      "description": "Shared cloud YDS question pool accessible in real time to all signed-in users."
+    },
+    "/sharedReadingArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/ReadingArticle" },
+      "description": "Shared cloud leveled academic reading workshop articles accessible in real time to all signed-in users."
+    }
+  }
+}
